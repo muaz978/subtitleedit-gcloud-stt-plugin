@@ -43,8 +43,8 @@ The steps, in order:
   audio again and pays again.
 - Keep one folder per episode for the output subtitle, the notes, the run log and a `diag/` folder
   of scratch scripts. It is not committed.
-- The helper scripts for section 5 are in [tools/qc](../tools/qc/README.md). Run them in place, by their
-  path (no copy needed), and keep the episode's own files elsewhere. Keep any scratch scripts you write in one folder of their
+- The helper scripts for section 5 are in [tools/qc](../tools/qc/README.md), and the helpers around a run
+  are in [tools/run](../tools/run/README.md). Run them in place, by their path (no copy needed), and keep the episode's own files elsewhere. Keep any scratch scripts you write in one folder of their
   own as well, not only inside an episode folder: an episode folder can be moved or cleared when the
   episode is done, and the scripts go with it.
 

@@ -254,6 +254,11 @@ have reached Google (the name did not resolve, the connection was refused) or Go
 with a rate limit or server error: once the request is out, Google may have started the operation,
 and a second one would be billed too.
 
+## Helpers for a run
+
+Small scripts used around a run and its fresh re-reads (a connection check before a long run, starting the
+reads, gap and missing-speech checks, word timings) are in [tools/run](run/README.md).
+
 ## Tests
 
 From the repository root:
