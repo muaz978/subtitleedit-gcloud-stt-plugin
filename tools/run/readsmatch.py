@@ -6,7 +6,7 @@ and by missing_speech.py. Run from the episode work folder.
 Trusted words only: words closer than EDGE seconds to a piece edge are dropped (the first words of a piece come back
 at the piece start, an artifact), the same rule as gaps.py and the episode workflow.
 """
-import difflib, glob, json, os, sys
+import difflib, json, os, sys
 
 SC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")  # the tools folder
 sys.path.insert(0, os.path.join(SC, "qc"))

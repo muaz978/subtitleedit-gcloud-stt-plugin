@@ -14,7 +14,9 @@ f=lambda t:f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:04.1f}"
 R={}
 for k in 'abc':
     try: d=json.load(open(f'qc/fresh_{k}.json'))
-    except Exception: continue
+    except FileNotFoundError: continue  # read C is optional
+    except json.JSONDecodeError as e:
+        print(f'read {k.upper()} left out: qc/fresh_{k}.json is not valid JSON ({e})', file=sys.stderr); continue
     W=[]
     for key,v in d.items():
         a,b=map(float,key.split('-'))

@@ -64,6 +64,14 @@ class RunHelpers(unittest.TestCase):
         self.assertEqual([w["w"] for w in out["words"]], ["one", "two", "three", "four", "five", "six"])
         self.assertAlmostEqual(out["words"][0]["s"], 20.1)
 
+    def test_view_works_without_read_c_and_reports_a_broken_read(self):
+        with open(os.path.join(self.dir, "qc", "fresh_b.json"), "w", encoding="utf-8") as f:
+            f.write("{not json")
+        p = self.run_tool("view.py", "ep.srt", "20:32")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("lost", p.stdout)
+        self.assertIn("read B left out", p.stderr)
+
     def test_missing_speech_loads_qc_helpers(self):
         p = self.run_tool("missing_speech.py", "ep.srt", "2", "out.json")
         self.assertEqual(p.returncode, 0, p.stderr)

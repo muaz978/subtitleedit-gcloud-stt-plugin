@@ -1,7 +1,6 @@
 # Needs numpy. If the default python3 has none (a package manager moved it up, 2026-11-03), run again under one that has.
-try:
-    import numpy  # noqa: F401
-except ImportError:
+import importlib.util
+if importlib.util.find_spec("numpy") is None:
     import os, sys
     for alt in ("/usr/bin/python3", "/opt/homebrew/bin/python3.13", "/opt/homebrew/bin/python3.12"):
         if os.path.exists(alt) and os.path.realpath(alt) != os.path.realpath(sys.executable):
